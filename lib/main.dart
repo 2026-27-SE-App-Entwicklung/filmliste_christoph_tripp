@@ -1,6 +1,40 @@
 import 'package:flutter/material.dart';
+import 'package:filmliste_christoph_tripp/data/models/movie.dart';
 
 void main() {
+  const movie1 = Movie(
+    id: '1',
+    title: 'Findet Nemo',
+    genre: Genre.animation,
+    year: 2003,
+    durationInMinutes: 100,
+    rating: 8.2,
+    isWatched: true,
+  );
+
+  const movie2 = Movie(
+    id: '2',
+    title: 'Inception',
+    genre: Genre.scifi,
+    year: 2010,
+    durationInMinutes: 148,
+    rating: 8.8,
+    isWatched: true,
+  );
+
+  const movie3 = Movie(
+    id: '3',
+    title: 'Der Herr der Ringe: Die Gefährten',
+    genre: Genre.action,
+    year: 2001,
+    durationInMinutes: 178,
+    rating: 8.9,
+  );
+
+  for (final movie in [movie1, movie2, movie3]) {
+    print('${movie.title} (${movie.year})');
+  }
+
   runApp(const MyApp());
 }
 

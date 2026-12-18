@@ -25,4 +25,14 @@ class Movie {
     required this.rating,
     this.isWatched = false,
   });
+
+  const Movie.unknown()
+    : this(
+        id: '0',
+        title: 'Unbekannt',
+        genre: Genre.other,
+        year: 0,
+        durationInMinutes: 0,
+        rating: 0.0,
+      );
 }
