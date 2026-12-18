@@ -32,7 +32,8 @@ void main() {
   );
 
   for (final movie in [movie1, movie2, movie3]) {
-    print('${movie.title} (${movie.year})');
+    movie.printInfo();
+    print('Dauer in Stunden: ${movie.getDurationInHours()}');
   }
 
   runApp(const MyApp());

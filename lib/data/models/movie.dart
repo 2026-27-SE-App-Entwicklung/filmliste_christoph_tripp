@@ -35,4 +35,10 @@ class Movie {
         durationInMinutes: 0,
         rating: 0.0,
       );
+
+  double getDurationInHours() => durationInMinutes / 60;
+
+  void printInfo() {
+    print('$title ($year), $durationInMinutes min, Bewertung $rating');
+  }
 }
