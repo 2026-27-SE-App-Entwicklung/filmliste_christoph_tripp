@@ -38,7 +38,22 @@ class Movie {
 
   double getDurationInHours() => durationInMinutes / 60;
 
+  String getGenreAsString() {
+    return switch (genre) {
+      Genre.action => 'Action',
+      Genre.comedy => 'Komödie',
+      Genre.drama => 'Drama',
+      Genre.scifi => 'Science-Fiction',
+      Genre.animation => 'Animation',
+      Genre.other => 'Sonstiges',
+    };
+  }
+
+  String _getWatchedText() => isWatched ? 'gesehen' : 'noch offen';
+
   void printInfo() {
-    print('$title ($year), $durationInMinutes min, Bewertung $rating');
+    print(
+      '$title ($year) – ${getGenreAsString()}, $durationInMinutes min, Bewertung $rating (${_getWatchedText()})',
+    );
   }
 }
