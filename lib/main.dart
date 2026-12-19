@@ -33,7 +33,7 @@ void main() {
 
   for (final movie in [movie1, movie2, movie3]) {
     movie.printInfo();
-    print('Dauer in Stunden: ${movie.getDurationInHours().toStringAsFixed(2)}');
+    print('Dauer in Stunden: ${formatDuration(movie.durationInMinutes)}');
   }
 
   runApp(const MyApp());
