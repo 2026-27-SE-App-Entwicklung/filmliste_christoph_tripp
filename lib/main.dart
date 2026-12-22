@@ -15,6 +15,20 @@ void main() {
   repo.printAllTitles();
   print('Gesamtdauer: ${repo.getTotalDuration()} min');
 
+  final foundMovie = repo.getMovieById('1');
+  if (foundMovie != null) {
+    print('Gefunden: ${foundMovie.title}');
+  } else {
+    print('Film nicht gefunden');
+  }
+
+  final missingMovie = repo.getMovieById('999');
+  if (missingMovie != null) {
+    print('Gefunden: ${missingMovie.title}');
+  } else {
+    print('Film nicht gefunden');
+  }
+
   runApp(const MyApp());
 }
 

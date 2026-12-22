@@ -106,4 +106,13 @@ class FakeMovieRepo {
     }
     return counts;
   }
+
+  Movie? getMovieById(String id) {
+    for (final movie in _movies) {
+      if (movie.id == id) {
+        return movie;
+      }
+    }
+    return null;
+  }
 }
