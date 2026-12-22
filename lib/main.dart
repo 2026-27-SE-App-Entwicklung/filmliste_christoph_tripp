@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:filmliste_christoph_tripp/data/models/movie.dart';
 import 'package:filmliste_christoph_tripp/data/repositories/fake_movie_repo.dart';
 
-void main() {
+void main() async {
   final repo = FakeMovieRepo();
   final movies = repo.getMovies();
 
@@ -27,6 +27,14 @@ void main() {
     print('Gefunden: ${missingMovie.title}');
   } else {
     print('Film nicht gefunden');
+  }
+
+  print('Lade Filme …');
+  try {
+    final loadedMovies = await repo.loadMovies();
+    print('${loadedMovies.length} Filme geladen');
+  } catch (e) {
+    print('Fehler beim Laden: $e');
   }
 
   runApp(const MyApp());
