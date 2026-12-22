@@ -115,4 +115,9 @@ class FakeMovieRepo {
     }
     return null;
   }
+
+  Future<List<Movie>> loadMovies() async {
+    await Future.delayed(const Duration(seconds: 2));
+    return _movies;
+  }
 }
