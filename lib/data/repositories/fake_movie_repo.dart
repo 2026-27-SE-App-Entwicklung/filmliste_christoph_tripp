@@ -115,7 +115,7 @@ class FakeMovieRepo {
     }
     return null;
   }
-
+// Das Laden wird hier simuliert
   Future<List<Movie>> loadMovies() async {
     await Future.delayed(const Duration(seconds: 2));
     return _movies;
