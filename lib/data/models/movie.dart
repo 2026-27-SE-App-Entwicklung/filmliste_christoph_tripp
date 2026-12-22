@@ -58,7 +58,6 @@ class Movie {
   }
 }
 
-// Eine Funktion steht eigenständig außerhalb einer Klasse, während eine Methode zu einer Klasse gehört und auf deren Eigenschaften zugreifen kann.
 String formatDuration(int minutes) {
   final hours = minutes ~/ 60;
   final remainingMinutes = minutes % 60;
