@@ -58,4 +58,18 @@ class FakeMovieRepo {
   List<Movie> getMovies() {
     return _movies;
   }
+
+  void printAllTitles() {
+    for (var i = 0; i < _movies.length; i++) {
+      print('${i + 1}. ${_movies[i].title}');
+    }
+  }
+
+  int getTotalDuration() {
+    var summe = 0;
+    for (final movie in _movies) {
+      summe += movie.durationInMinutes;
+    }
+    return summe;
+  }
 }

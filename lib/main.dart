@@ -11,6 +11,10 @@ void main() {
     print('Dauer in Stunden: ${formatDuration(movie.durationInMinutes)}');
   }
 
+//funktion schleifen ergänzen
+  repo.printAllTitles();
+  print('Gesamtdauer: ${repo.getTotalDuration()} min');
+
   runApp(const MyApp());
 }
 
