@@ -51,6 +51,18 @@ class Movie {
 
   String _getWatchedText() => isWatched ? 'gesehen' : 'noch offen';
 
+  String getRatingText() {
+    if (rating >= 8.0) {
+      return 'Meisterwerk';
+    } else if (rating >= 6.0) {
+      return 'Sehenswert';
+    } else if (rating >= 4.0) {
+      return 'Geht so';
+    } else {
+      return 'Zeitverschwendung';
+    }
+  }
+
   void printInfo() {
     print(
       '$title ($year) – ${getGenreAsString()}, $durationInMinutes min, Bewertung $rating (${_getWatchedText()})',
