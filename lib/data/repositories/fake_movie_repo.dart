@@ -10,6 +10,7 @@ class FakeMovieRepo {
       durationInMinutes: 100,
       rating: 8.2,
       isWatched: true,
+      note: 'Familienfilm',
     ),
     const Movie(
       id: '2',
@@ -19,6 +20,7 @@ class FakeMovieRepo {
       durationInMinutes: 148,
       rating: 8.8,
       isWatched: true,
+      note: 'Nochmal anschauen',
     ),
     const Movie(
       id: '3',
@@ -27,6 +29,7 @@ class FakeMovieRepo {
       year: 2001,
       durationInMinutes: 178,
       rating: 8.9,
+      note: 'mein absoluter Lieblingsfilm und die Teile danach auch!'
     ),
     const Movie(
       id: '4',

@@ -15,6 +15,7 @@ class Movie {
   final int durationInMinutes;
   final double rating;
   final bool isWatched;
+  final String? note;
 
   const Movie({
     required this.id,
@@ -24,6 +25,7 @@ class Movie {
     required this.durationInMinutes,
     required this.rating,
     this.isWatched = false,
+    this.note,
   });
 
   const Movie.unknown()
@@ -50,6 +52,8 @@ class Movie {
   }
 
   String _getWatchedText() => isWatched ? 'gesehen' : 'noch offen';
+
+  String getNoteText() => note ?? 'Keine Notiz';
 
   String getRatingText() {
     if (rating >= 8.0) {
