@@ -72,4 +72,15 @@ class FakeMovieRepo {
     }
     return summe;
   }
+
+  int countMoviesForEvening(int availableMinutes) {
+    var i = 0;
+    var remainingMinutes = availableMinutes;
+    while (i < _movies.length &&
+        _movies[i].durationInMinutes <= remainingMinutes) {
+      remainingMinutes -= _movies[i].durationInMinutes;
+      i++;
+    }
+    return i;
+  }
 }
