@@ -83,4 +83,24 @@ class FakeMovieRepo {
     }
     return i;
   }
+
+  List<Movie> getMoviesByGenre(Genre genre) =>
+      _movies.where((movie) => movie.genre == genre).toList();
+
+  List<Movie> getUnwatchedMovies() =>
+      _movies.where((movie) => !movie.isWatched).toList();
+
+  List<Movie> getTopMovies() =>
+      _movies.where((movie) => movie.rating >= 8.0).toList();
+
+  List<String> getAllTitles() =>
+      _movies.map((movie) => movie.title).toList();
+
+  Map<Genre, int> countMoviesByGenre() {
+    final counts = <Genre, int>{};
+    for (final movie in _movies) {
+      counts[movie.genre] = (counts[movie.genre] ?? 0) + 1;
+    }
+    return counts;
+  }
 }
