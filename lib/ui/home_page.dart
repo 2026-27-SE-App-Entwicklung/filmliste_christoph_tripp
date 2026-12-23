@@ -12,13 +12,41 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final _repo = FakeMovieRepo();
+  List<Movie>? _movies;
   bool _showOnlyUnwatched = false;
 
   @override
+  void initState() {
+    super.initState();
+    _loadMovies();
+  }
+
+  Future<void> _loadMovies() async {
+    final movies = await _repo.loadMovies();
+    if (!mounted) return;
+    setState(() {
+      _movies = movies;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final loadedMovies = _movies;
+
+    if (loadedMovies == null) {
+      return Scaffold(
+        appBar: AppBar(
+          title: const Text('Meine Filmliste'),
+        ),
+        body: const Center(
+          child: CircularProgressIndicator(),
+        ),
+      );
+    }
+
     final movies = _showOnlyUnwatched
-        ? _repo.getUnwatchedMovies()
-        : _repo.getMovies();
+        ? loadedMovies.where((movie) => !movie.isWatched).toList()
+        : loadedMovies;
     final totalDuration = _repo.getTotalDuration();
 
     return Scaffold(
