@@ -3,14 +3,23 @@ import 'package:filmliste_christoph_tripp/data/models/movie.dart';
 import 'package:filmliste_christoph_tripp/data/repositories/fake_movie_repo.dart';
 import 'package:filmliste_christoph_tripp/ui/movie_card.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
   @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  final _repo = FakeMovieRepo();
+  bool _showOnlyUnwatched = false;
+
+  @override
   Widget build(BuildContext context) {
-    final repo = FakeMovieRepo();
-    final movies = repo.getMovies();
-    final totalDuration = repo.getTotalDuration();
+    final movies = _showOnlyUnwatched
+        ? _repo.getUnwatchedMovies()
+        : _repo.getMovies();
+    final totalDuration = _repo.getTotalDuration();
 
     return Scaffold(
       appBar: AppBar(
@@ -18,6 +27,15 @@ class HomePage extends StatelessWidget {
       ),
       body: Column(
         children: [
+          SwitchListTile(
+            title: const Text('Nur ungesehene Filme'),
+            value: _showOnlyUnwatched,
+            onChanged: (value) {
+              setState(() {
+                _showOnlyUnwatched = value;
+              });
+            },
+          ),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.symmetric(vertical: 8),
