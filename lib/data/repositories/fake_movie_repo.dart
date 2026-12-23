@@ -56,6 +56,15 @@ class FakeMovieRepo {
       durationInMinutes: 169,
       rating: 8.7,
     ),
+    const Movie(
+      id: '7',
+      title: 'Zurück in die Zukunft',
+      genre: Genre.scifi,
+      year: 1985,
+      durationInMinutes: 116,
+      rating: 8.5,
+      isWatched: true,
+    ),
   ];
 
   List<Movie> getMovies() {

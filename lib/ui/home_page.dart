@@ -7,14 +7,16 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final movie = FakeMovieRepo().getMovies().first;
+    final movies = FakeMovieRepo().getMovies();
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Meine Filmliste'),
       ),
-      body: Center(
-        child: MovieCard(movie: movie),
+      body: ListView(
+        children: [
+          for (var movie in movies) MovieCard(movie: movie),
+        ],
       ),
     );
   }
